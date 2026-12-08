@@ -3,10 +3,10 @@
   if (!page) return;
   const assets = JSON.parse(document.getElementById('milo-assets').textContent);
   const toolData = {
-    play: { label: 'El juego abre caminos', title: '¿Y si empezamos por lo que le encanta?', copy: 'Una actividad favorita puede convertirse en una invitación a explorar. Partimos de su curiosidad para compartir experiencias y descubrir nuevas formas de participar.', image: 'learning', alt: 'Niña y acompañante compartiendo un juego de manos' },
-    voice: { label: 'Muchas maneras de expresarse', title: 'Escuchar también es descubrir.', copy: 'Una mirada, un gesto o una palabra pueden compartir una preferencia. Damos espacio a sus formas de comunicar, con oportunidades para elegir y participar desde su iniciativa.', image: 'play', alt: 'Niña compartiendo una actividad con juguetes de colores' },
-    life: { label: 'La vida real, como punto de partida', title: 'Su mundo está lleno de posibilidades.', copy: 'Elegir una actividad, compartir una salida o participar en una rutina. Pensamos en experiencias conectadas con lo que vive y con lo que resulta valioso para su familia.', image: 'community', alt: 'Niñas compartiendo un momento cotidiano' },
-    family: { label: 'Lo hacemos en compañía', title: 'Su primer equipo también necesita espacio.', copy: 'Escuchamos las preguntas, observaciones y prioridades de quienes comparten su día a día. Conversar sobre lo que ocurre en casa ayuda a construir un camino con sentido.', image: 'father', alt: 'Padre jugando con su hija en la naturaleza' }
+    play: { label: 'Play opens new paths', title: 'What if we start with what they love?', copy: 'A favorite activity can become an invitation to explore. We follow their curiosity to share experiences and discover new ways to participate.', image: 'learning', alt: 'A girl and an adult sharing a hand-clapping game' },
+    voice: { label: 'Many ways to express themselves', title: 'Listening is discovering, too.', copy: 'A look, a gesture, or a word can share a preference. We make room for their ways of communicating, with opportunities to choose and participate on their own initiative.', image: 'play', alt: 'A girl sharing an activity with colorful toys' },
+    life: { label: 'Real life as a starting point', title: 'Their world is full of possibilities.', copy: 'Choosing an activity, sharing an outing, or taking part in a routine. We consider experiences connected to their life and what matters to their family.', image: 'community', alt: 'Girls sharing an everyday moment' },
+    family: { label: 'We do it together', title: 'Their first team needs room, too.', copy: 'We listen to the questions, observations, and priorities of the people who share their everyday life. Talking about what happens at home helps build a meaningful path.', image: 'father', alt: 'A father playing with his daughter in nature' }
   };
   const panel = document.getElementById('prisma-lab-panel');
   page.querySelectorAll('[data-prisma-tool]').forEach(button => button.addEventListener('click', () => {
@@ -19,9 +19,9 @@
     panel.querySelector('img').alt = data.alt;
   }));
   const steps = [
-    { label: 'Todo empieza por escucharnos', title: 'Tu familia trae una historia propia.', copy: 'Antes de pensar en un plan, queremos conocer los momentos que disfrutan, las preguntas que tienen y lo que les gustaría explorar en su vida cotidiana.', image: 'father', alt: 'Padre compartiendo un momento al aire libre con su hija' },
-    { label: 'Su curiosidad nos da pistas', title: 'Miremos de cerca su manera de descubrir.', copy: 'Conocer sus intereses y preferencias ayuda a imaginar experiencias de aprendizaje que se conecten con aquello que le resulta significativo.', image: 'art', alt: 'Niña explorando pintura y materiales de arte' },
-    { label: 'Un equipo que también aprende', title: 'El camino se construye en compañía.', copy: 'Compartimos observaciones, escuchamos lo que ocurre en casa y revisamos juntos las experiencias. Cada etapa puede traer nuevas preguntas y posibilidades.', image: 'learning', alt: 'Niña y acompañante compartiendo un momento de juego' }
+    { label: 'It all starts with listening', title: 'Your family brings a story of its own.', copy: 'Before thinking about a plan, we want to learn about the moments you enjoy, the questions you have, and what you would like to explore in everyday life.', image: 'father', alt: 'A father sharing an outdoor moment with his daughter' },
+    { label: 'Their curiosity offers clues', title: 'Let’s look closely at how they discover.', copy: 'Understanding their interests and preferences helps us imagine learning experiences connected to what feels meaningful to them.', image: 'art', alt: 'A girl exploring paint and art materials' },
+    { label: 'A team that learns, too', title: 'The path is built together.', copy: 'We share observations, listen to what happens at home, and revisit experiences together. Each stage can bring new questions and possibilities.', image: 'learning', alt: 'A girl and an adult sharing a playful moment' }
   ];
   const journey = document.getElementById('prisma-journey-panel');
   const buttons = [...page.querySelectorAll('[data-prisma-step]')];
@@ -58,7 +58,7 @@
   const syncMotion = () => {
     const paused = page.classList.contains('paused');
     topMotion.setAttribute('aria-pressed', String(paused));
-    topMotion.querySelector('span').textContent = paused ? 'Reanudar movimiento' : 'Pausar movimiento';
+    topMotion.querySelector('span').textContent = paused ? 'Resume motion' : 'Pause motion';
   };
   topMotion.addEventListener('click', () => footerMotion.click());
   footerMotion.addEventListener('click', syncMotion);

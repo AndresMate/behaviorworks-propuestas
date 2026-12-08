@@ -1,18 +1,18 @@
 (() => {
   const designs = [
-    { id: 'brisa', name: 'Brisa', description: 'Coral, azul y formas orgánicas. Cercanía con personalidad.' },
-    { id: 'orbita', name: 'Órbita', description: 'Violeta y lima. Una mirada lúdica, redonda y contemporánea.' },
-    { id: 'casa', name: 'Casa', description: 'Verde bosque y amarillo. Una experiencia cálida y natural.' },
-    { id: 'chispa', name: 'Chispa', description: 'Cobalto, rosa y amarillo. Una propuesta gráfica con mucha energía.' },
-    { id: 'aura', name: 'Aura', description: 'Azul petróleo y coral. Una composición editorial y serena.' },
-    { id: 'prisma', name: 'Prisma', description: 'Un universo multicolor, con movimiento y cuatro acabados para explorar.' }
+    { id: 'brisa', name: 'Brisa', description: 'Coral, blue, and organic shapes. Warmth with personality.' },
+    { id: 'orbita', name: 'Órbita', description: 'Violet and lime. A playful, rounded, contemporary approach.' },
+    { id: 'casa', name: 'Casa', description: 'Forest green and yellow. A warm, natural experience.' },
+    { id: 'chispa', name: 'Chispa', description: 'Cobalt, pink, and yellow. A bold graphic concept full of energy.' },
+    { id: 'aura', name: 'Aura', description: 'Deep teal and coral. A calm editorial layout.' },
+    { id: 'prisma', name: 'Prisma', description: 'A colorful universe with movement and four finishes to explore.' }
   ];
   const finishes = [
-    { value: 'auto', label: 'Automática' },
-    { value: 'light', label: 'Clara' },
-    { value: 'dark', label: 'Oscura' },
-    { value: 'neon-light', label: 'Clara neón' },
-    { value: 'neon-dark', label: 'Oscura neón' }
+    { value: 'auto', label: 'Automatic' },
+    { value: 'light', label: 'Light' },
+    { value: 'dark', label: 'Dark' },
+    { value: 'neon-light', label: 'Light neon' },
+    { value: 'neon-dark', label: 'Dark neon' }
   ];
   const frame = document.getElementById('design-preview');
   const picker = document.querySelector('.design-picker');
@@ -45,9 +45,9 @@
     const design = designs[index];
     picker.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.design === selected)));
     document.getElementById('design-description').textContent = design.description;
-    document.getElementById('proposal-count').textContent = `${index + 1} de ${designs.length}`;
-    frame.title = `Propuesta ${design.name}`;
-    document.title = `${design.name} · Propuestas de diseño web`;
+    document.getElementById('proposal-count').textContent = `${index + 1} of ${designs.length}`;
+    frame.title = `${design.name} concept`;
+    document.title = `${design.name} · Website design concepts`;
     const url = new URL(location.href);
     url.searchParams.set('estilo', selected);
     url.searchParams.set('tema', theme.value);
